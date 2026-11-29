@@ -17,6 +17,7 @@
  ],
  "before": {
   "title": "입지환경 · 청라 아크원 푸르지오 교통·생활권",
-  "description": "청라국제도시 주상복합용지 M5BL에 들어서는 청라 아크원 푸르지오의 교통망과 생활 인프라 안내. 예정·계획 단계 사업은 변경될 수 있습니다."
+  "description": "청라국제도시 주상복합용지 M5BL에 들어서는 청라 아크원 푸르지오의 교통망과 생활 인프라 안내. 예정·계획 단계 사업은 변경될 수 있습니다.",
+  "note": "apply-react seoHome 이 S3의 한 줄 \"/\" (LANDING_TITLE) 를 지나 /location title·description 을 before 로 기록하고 그 자리에 홈 문구를 썼다. 후속 커밋에서 홈 문구는 \"/\" 로 옮기고 /location 은 이 before 로 되돌렸다. 홈 before 실제값: 청라 아크원 푸르지오 아파트·오피스텔·상가 | 1666-6799"
  }
 }

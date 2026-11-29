@@ -25,7 +25,7 @@ function PhoneVisit() {
           <a className="ak-btn ak-btn--primary visit-phone__cta" href={PROJECT_PHONE_TEL}>전화로 방문예약 {PROJECT_PHONE_DISPLAY}</a>
         </p>
         <p>전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
-        <p>인천광역시 서해구 청라동 87-1</p>
+        <p>견본주택 위치는 오시는길 약도를 참고해 주세요</p>
       </main>
     </Shell>
   );

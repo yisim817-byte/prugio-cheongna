@@ -6850,3 +6850,9 @@ body.prereg-lock {
 .otp-starbucks .otp-b103__cta { top: calc(590 * var(--pf-unit)); width: calc(330 * var(--pf-unit)); height: auto; min-height: calc(52 * var(--pf-unit)); font-size: calc(15 * var(--pf-unit)); white-space: normal; line-height: 1.25; padding: calc(6 * var(--pf-unit)) calc(10 * var(--pf-unit)); }
 .otp-starbucks .otp-b103__note { top: calc(700 * var(--pf-unit)); font-size: calc(11.5 * var(--pf-unit)); line-height: 1.35; }
 .otp:has(.otp-row--one) .otp__wrap { overflow: hidden; }
+
+/* 오피스텔 상세(/officetel) 하단 상담 영역 — 버튼은 기존 ak-btn, 번호는 PROJECT_PHONE_* 그대로 */
+.otd-cta-host { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.otd-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 22px 20px; border-radius: 14px; background: #f6f3ee; border: 1px solid #e4ddd3; }
+.otd-cta__t { margin: 0; font-size: 16px; font-weight: 700; color: #1a1916; }
+.otd-cta__btns { display: flex; flex-wrap: wrap; gap: 10px; }

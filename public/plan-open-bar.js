@@ -10,6 +10,8 @@
   var PHONE = (s && s.getAttribute("data-phone")) || "";
   var TEL = "tel:" + String(PHONE).replace(/\D/g, "");
   var VISIT = (s && s.getAttribute("data-visit")) === "on";
+  // ARK-1205-WEB-01: data-register="on" 이면 온라인 사전고객등록(/register) 버튼을 함께 띄운다.
+  var REG = (s && s.getAttribute("data-register")) === "on";
   function path() {
     var p = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
     if (p.length > 1 && p.charAt(p.length - 1) === "/") p = p.slice(0, -1);
@@ -52,10 +54,14 @@
     });
 
     var coupon = !pastKst(2026, 12, 6, 23, 59, 59);
+    var ONLINE = VISIT || REG;
     var txt = coupon
-      ? '<span class="pc">전화로 방문고객등록 후 모델하우스 방문 시 </span><b>스타벅스 커피 쿠폰 증정</b> (~12.6 일)'
-      : '<span class="pc">사전고객등록·방문예약은 전화로 받습니다</span><span class="mo">전화로 등록·예약</span>';
-    var visitBtn = VISIT ? '<a class="pob-btn pob-btn--visit" href="/visit">방문예약 안내 ›</a>' : "";
+      ? '<span class="pc">' + (ONLINE ? "방문고객등록(온라인·전화) 후 모델하우스 방문 시 " : "전화로 방문고객등록 후 모델하우스 방문 시 ") + '</span><b>스타벅스 커피 쿠폰 증정</b> (~12.6 일)'
+      : ONLINE
+        ? '<span class="pc">사전고객등록·방문예약은 온라인 또는 전화(' + PHONE + ')로 받습니다</span><span class="mo">온라인·전화 등록</span>'
+        : '<span class="pc">사전고객등록·방문예약은 전화로 받습니다</span><span class="mo">전화로 등록·예약</span>';
+    var visitBtn = (REG ? '<a class="pob-btn pob-btn--visit" href="/register">사전고객등록 ›</a>' : "") +
+      (VISIT ? '<a class="pob-btn pob-btn--visit" href="/visit">' + (REG ? "방문예약 ›" : "방문예약 안내 ›") + '</a>' : "");
     rows.push({
       cls: "pob-lg pob-lg--split",
       html: '<span class="pob-lg__txt">' + txt + "</span>" +

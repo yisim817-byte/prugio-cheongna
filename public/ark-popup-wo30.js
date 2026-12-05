@@ -12,6 +12,11 @@
   var GO = VISIT ? "/visit" : TEL;
   var C1 = VISIT ? "방문예약 안내 보기" : "전화로 방문고객등록";
   var C3 = VISIT ? "방문예약 안내 보기" : "전화로 방문예약";
+  // ARK-1205-WEB-01: data-register="on" 이면 사전고객등록 카드가 온라인 등록(/register)으로 간다. 전화번호 표기는 그대로 둔다.
+  var REG = (s && s.getAttribute("data-register")) === "on";
+  function regGo(product) { return REG ? "/register?product=" + product : TEL; }
+  var VSTEP = VISIT ? "온라인·전화 방문고객등록" : "전화로 방문고객등록";
+  var VSTEP3 = VISIT ? "온라인·전화 방문예약" : "전화로 방문예약";
 
   function path() {
     var p = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
@@ -41,7 +46,7 @@
       '<p class="k">청라 아크원 푸르지오</p><p class="h">방문 고객 이벤트</p>' +
       '<svg class="cup" viewBox="0 0 64 64" fill="none" stroke="#e8c98f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22h30l-3 30a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5"/><path d="M22 8c0 4 4 4 4 8M30 8c0 4 4 4 4 8"/></svg>' +
       '<p class="sub">스타벅스 커피 쿠폰 증정</p><span class="chip">~ 12월 6일(일)까지</span>' +
-      '<div class="tbl"><div class="tr"><b class="c-sand">STEP 1</b><span>전화로 방문고객등록</span></div>' +
+      '<div class="tbl"><div class="tr"><b class="c-sand">STEP 1</b><span>' + VSTEP + '</span></div>' +
       '<div class="tr"><b class="c-mint">STEP 2</b><span>모델하우스 방문</span></div></div>' +
       '<p class="note">※ 쿠폰 지급 기준·기간은 ' + PHONE + '로 확인해 주세요. 사전 공지 후 변경·조기 종료될 수 있습니다.</p>' +
       '<span class="cta">' + C1 + ' <i></i></span></a>'
@@ -49,7 +54,7 @@
   }
   if (!past(2026, 12, 13, 23, 59, 59)) {
     cards.push(
-      '<a class="card c2" href="' + TEL + '">' + LOGO +
+      '<a class="card c2" href="' + regGo("officetel") + '">' + LOGO +
       '<p class="k">청라 아크원 푸르지오</p><p class="h">오피스텔<br>사전고객등록</p>' +
       '<div class="tbl" style="margin-top:18cqw">' +
       '<div class="tr"><b class="c-sand">견본주택</b><span>12월 4일<small>(금) 오픈 예정</small></span></div>' +
@@ -57,35 +62,35 @@
       '<div class="tr"><b class="c-rose">당첨자 발표</b><span>12월 11일<small>(금)</small></span></div>' +
       '<div class="tr"><b class="c-mint">정당 계약</b><span>12월 12일<small>(토)</small>~13일<small>(일)</small></span></div></div>' +
       '<p class="disc">※ 본 홈페이지에 사용된 CG 및 이미지는 실제와 다를 수 있습니다.</p>' +
-      '<span class="cta">전화로 오피스텔 사전고객등록 <i></i></span></a>'
+      '<span class="cta">' + (REG ? "오피스텔 사전고객등록 하기" : "전화로 오피스텔 사전고객등록") + ' <i></i></span></a>'
     );
   }
   cards.push(
     '<a class="card c3" href="' + GO + '">' + LOGO +
     '<p class="k">청라 아크원 푸르지오</p><p class="h">모델하우스<br>방문예약</p>' +
     '<span class="chip">견본주택 방문은 사전 예약제입니다</span>' +
-    '<div class="steps"><div class="st"><b>01</b><span>전화로 방문예약</span></div>' +
+    '<div class="steps"><div class="st"><b>01</b><span>' + VSTEP3 + '</span></div>' +
     '<div class="st"><b>02</b><span>방문 일시 안내</span></div>' +
     '<div class="st"><b>03</b><span>예약 시간에 모델하우스 방문</span></div></div>' +
     '<p class="tel">' + PHONE + '</p><span class="cta">' + C3 + ' <i></i></span></a>'
   );
   cards.push(
-    '<a class="card c4" href="' + TEL + '">' + LOGO +
+    '<a class="card c4" href="' + regGo("commercial") + '">' + LOGO +
     '<p class="k">청라 아크원 푸르지오</p><p class="h">상업시설<br>사전고객등록</p>' +
     '<div class="tbl" style="margin-top:24cqw">' +
     '<div class="tr"><b class="c-sand">구분</b><span>단지 내 근린생활시설</span></div>' +
     '<div class="tr"><b class="c-rose">일정</b><span>분양 예정</span></div></div>' +
     '<p class="disc">※ 본 홈페이지에 사용된 CG 및 이미지는 실제와 다를 수 있습니다.</p>' +
-    '<span class="cta">전화로 상가 사전고객등록 <i></i></span></a>'
+    '<span class="cta">' + (REG ? "상가 사전고객등록 하기" : "전화로 상가 사전고객등록") + ' <i></i></span></a>'
   );
   if (!past(2026, 12, 26, 23, 59, 59)) {
     cards.push(
-      '<a class="card c5" href="' + TEL + '">' + LOGO +
+      '<a class="card c5" href="' + regGo("apt") + '">' + LOGO +
       '<p class="k">청라 아크원 푸르지오 아파트</p><p class="h">선착순 계약</p>' +
       '<p class="big">12.26<small>(토)</small></p><span class="chip">예정</span><div class="line"></div>' +
       '<p class="sub" style="margin-top:4cqw">선착순 고객등록</p>' +
-      '<p class="note" style="text-align:center">전화로 아파트 사전고객등록으로 접수됩니다.<br>※ 대상 세대·조건은 사업주체 공지에 따릅니다. 고객등록은 계약이 아닙니다.</p>' +
-      '<span class="cta">전화로 선착순 고객등록 <i></i></span></a>'
+      '<p class="note" style="text-align:center">' + (REG ? "온라인 또는 전화(" + PHONE + ") 아파트 사전고객등록으로 접수됩니다." : "전화로 아파트 사전고객등록으로 접수됩니다.") + '<br>※ 대상 세대·조건은 사업주체 공지에 따릅니다. 고객등록은 계약이 아닙니다.</p>' +
+      '<span class="cta">' + (REG ? "선착순 고객등록 하기" : "전화로 선착순 고객등록") + ' <i></i></span></a>'
     );
   }
   if (!cards.length) return;

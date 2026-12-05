@@ -4,11 +4,15 @@ import { PROJECT_PHONE_DISPLAY } from "@/data/content";
  * 작업지시서 18 (PM 지시 2026-11-17): 직원 사이트 사전고객등록 일시 폐쇄 → 전화 등록.
  * false: 홈페이지 입력 폼을 닫고 전화 등록 안내만 보인다. 서버 함수도 접수를 받지 않는다.
  * 다시 열 때는 이 값만 true 로 바꾼다. 폼 코드·DB·관리 화면·기존 접수 건은 그대로 남아 있다.
+ * ARK-1205-WEB-01 (PM 지시 2026-12-05): 온라인 접수 재개 → true.
  */
-export const PREREG_ONLINE = false;
+export const PREREG_ONLINE = true;
 
-/** 작업지시서 25: 직원 사이트는 방문예약 입력 폼을 닫고 전화로만 받는다. */
-export const VISIT_ONLINE = false;
+/**
+ * 작업지시서 25(11-25)로 닫았던 방문예약 입력 폼을 다시 연다.
+ * ARK-1205-WEB-01 (PM 지시 2026-12-05): 아크원푸르지오청라.site에 이어 이 사이트(푸르지오청라.site, 1666-6799)도 사전고객등록·방문고객등록 온라인 접수 재개.
+ */
+export const VISIT_ONLINE = true;
 
 /** 닫혀 있는 동안 서버 함수가 돌려주는 안내 (예전 화면이 열린 채 남아 전송한 경우). */
 export const PREREG_CLOSED_MESSAGE = `현재 사전고객등록은 전화로만 접수합니다. 대표번호 ${PROJECT_PHONE_DISPLAY}로 전화 주세요.`;

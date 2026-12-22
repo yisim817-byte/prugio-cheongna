@@ -8,6 +8,8 @@ import { SITE_ORIGIN } from "./content";
  * 나머지 페이지는 기존대로 noindex.
  * 수치·일정은 FACT 원장(사업주체 공개자료 2026.09.17)·입주자모집공고(2026.10.22, 주택관리번호 2026000496)와 라이브 화면 값만 사용.
  */
+import { aptMode } from "@/lib/sales-state";
+
 export const SEO_ORIGIN = SITE_ORIGIN;
 
 
@@ -20,9 +22,16 @@ export type SeoPage = {
 
 export const SEO_PAGES: Record<string, SeoPage> = {
   "/": {
-    title: "청라 아크원 푸르지오 | 103㎡B 계약 · 12.26 선착순 · 오피스텔 12.7 청약",
-    description:
-      "청라 아크원 푸르지오 판매 현황. 아파트 103㎡B 계약 진행 중, 84㎡·103㎡A 12.26(토) 선착순 계약 예정, 오피스텔 987실 12.7(월) 청약(청약통장 없이). 모델하우스는 사전 예약제 · 분양문의 1666-6799.",
+    // ARK-1222-WEBFIX 7절: 메인 제목·설명은 판매 상태(날짜·스위치)에 따라. 12.27부터 「12.26」 구절이 빠진다.
+    get title() {
+      const apt = aptMode();
+      return apt === "fcfs" ? "청라 아크원 푸르지오 | 103㎡B 계약 · 12.26 선착순 · 오피스텔 · 상가 계약 진행" : "청라 아크원 푸르지오 | 아파트 · 오피스텔 · 상가 계약 진행";
+    },
+    get description() {
+      const apt = aptMode();
+      const now = apt === "fcfs" ? "아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포 계약 진행, 84㎡·103㎡A 12.26(토) 선착순 계약 예정." : apt === "all" ? "아파트 · 오피스텔 987실 · 상업시설 96개 점포 계약 진행." : "아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포 계약 진행, 84㎡·103㎡A 계약 상담.";
+      return "청라 아크원 푸르지오 판매 현황. " + now + " 모델하우스는 사전 예약제 · 분양문의 1666-6799.";
+    },
     crumb: "청라 아크원 푸르지오",
     answer: LANDING_ANSWER,
   },

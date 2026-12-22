@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { B103_NOW } from "@/lib/sales-state";
 import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 
 const PRODUCTS = [
@@ -17,7 +18,7 @@ const PRODUCTS = [
     href: PROJECT_PHONE_TEL,
     title: "오피스텔",
     fact: "987실 · 전용 105㎡·121㎡·136㎡",
-    note: "오피스텔 청약 12.7(월) · 멀티 발코니",
+    note: "지금 계약 가능 · 멀티 발코니",
     image: "/official/soon/officetel_bg.png",
     alt: "청라 아크원 푸르지오 오피스텔 안내 이미지",
     cta: "전화로 방문예약",
@@ -27,7 +28,7 @@ const PRODUCTS = [
     href: PROJECT_PHONE_TEL,
     title: "상가",
     fact: "상업시설 1~2층",
-    note: "분양 예정",
+    note: "지금 계약 가능",
     image: "/official/soon/commercial_bg.png",
     alt: "청라 아크원 푸르지오 상업시설 안내 이미지",
     cta: "전화로 방문예약",
@@ -102,10 +103,10 @@ export function ConsultClose() {
         </div>
         <div className="cv__b103">
           <p>
-            <strong>103㎡B 선착순</strong>
-            <span>참여의향서는 2026년 11월 17일(화)부터 견본주택에서 본인이 접수합니다. 103㎡B 선착순 공급은 2026년 11월 28일(토) 진행 예정입니다.</span>
+            <strong>103㎡B 지금 계약 가능</strong>
+            <span>{B103_NOW}</span>
           </p>
-          <Link to="/103b">접수 안내</Link>
+          <Link to="/103b">103㎡B 안내</Link>
         </div>
       </div>
     </section>

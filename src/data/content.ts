@@ -46,7 +46,7 @@ export const NAV: NavItem[] = [
       { label: "변경된 청약제도", href: "/changeinfo" },
       { label: "특별공급 안내", href: "/docspecial" },
       { label: "일반공급 안내", href: "/docnormal" },
-      { label: "103㎡B 선착순 안내", href: "/103b" },
+      { label: "103㎡B 계약 안내", href: "/103b" },
       { label: "아파트 vs 오피스텔 비교", href: "/compare" },
       // 오피스텔 상세(987실·8타입): 타입별 평면·층별 공급금액·납부일정·유상옵션. 상단 1단 메뉴는 폭이 꽉 차 하위 메뉴로 둔다.
       { label: "오피스텔 공급금액·평면·옵션", href: "/officetel" },
@@ -58,7 +58,6 @@ export const NAV: NavItem[] = [
     href: "/news",
     children: [
       { label: "언론보도", href: "/news" },
-      { label: "홍보영상", href: "/video" },
     ],
   },
   { label: "견본주택 안내", en: "MODEL HOUSE", href: "/event" },
@@ -111,8 +110,8 @@ export const LOCATION_NOTES = [
 
 export const PREMIUM = [
   ["01", "총 2,911세대·실 푸르지오 브랜드타운", "최고 49층, 총 2,911세대·실(청라 피크원 푸르지오 포함 · 합산 규모, 단일 단지 아님)로 청라를 대표하는 대규모 브랜드타운", img("/resources/img/sub/premium_01_img_1.v4.jpg")],
-  ["02", "국제업무단지의 센트럴 라이프", "청라의 중심으로 완성되는 국제업무단지의 특별한 주거 가치", img("/resources/img/sub/premium_02_img_1.v4.jpg")],
-  ["03", "오션 · 시티뷰 조망 특화", "오션 · 시티뷰를 동시에 누리는 2면 또는 3면 개방구조 (일부 세대)", img("/resources/img/sub/premium_03_img_1.v4.jpg")],
+  ["02", "국제업무단지의 센트럴 라이프", "청라의 중심으로 완성되는 국제업무단지의 특별한 주거 가치", "/ark1225/view/view-30f-city.webp"],
+  ["03", "높이별 주변 전경", "2면 또는 3면 개방구조(일부 세대). 조망은 동 · 호 · 층 · 향에 따라 다릅니다. 사진은 약 40층 높이 공식 항공 촬영, 단지가 지어지기 전 모습입니다.", "/ark1225/view/view-40f-bridge.webp"],
   ["04", "높은 희소가치", "2017년 이후 10년 만의 분양가상한제 공급 아파트. 500세대 이상 대단지 기준.", img("/resources/img/sub/premium_04_img_1.v4.jpg")],
   ["05", "멀티 라이프 플랫폼", "팬트리 2개소 이상(일부 타입 제외). 멀티 발코니(OT)", img("/resources/img/sub/premium_05_img_1.v4.jpg")],
 ];

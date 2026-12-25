@@ -3,6 +3,8 @@ import { APT_ALL_TYPES_NOW } from "@/lib/sales-switch";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
+import axBase from "../ark1225/base.css?url";
+import axSite from "../ark1225/site.css?url";
 import { SITE_ORIGIN } from "@/data/content";
 
 export const Route = createRootRoute({
@@ -14,7 +16,7 @@ export const Route = createRootRoute({
       { name: "google", content: "notranslate" },
       { title: "청라 아크원 푸르지오" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "theme-color", content: "#1c3a32" },
+      { name: "theme-color", content: "#F9F4EE" },
       { name: "google-site-verification", content: "TfTytsz2e4bDSPQ4gKBUt30vHIk68OFJEHuYbUtt5Bk" },
       { name: "naver-site-verification", content: "8c39d5528540c65c44795ca13ffb3d740a72b20a" },
     ],
@@ -22,6 +24,8 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/png", sizes: "144x144", href: "/g-icon-144.png?v=20261009" },
       { rel: "shortcut icon", href: "/g-icon-144.png?v=20261009" },
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: axBase },
+      { rel: "stylesheet", href: axSite },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/g-icon-180.png" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -65,8 +69,7 @@ export const Route = createRootRoute({
           <Outlet />
         </AuthProvider>
         <Scripts />
-        <script src="/ark-popup-wo30.js" data-phone="1666-6799" data-visit="on" data-register="on" defer />
-        <script src="/plan-open-bar.js" data-mode="staff" data-phone="1666-6799" data-visit="on" data-register="on" defer />
+        <script src="/ark-popup-wo30.js" data-phone="1666-6799" defer />
       </body>
     </html>
   ),

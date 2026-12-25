@@ -1,4 +1,3 @@
-import { LANDING_ANSWER, LANDING_FAQS } from "./landing";
 import { SITE_ORIGIN } from "./content";
 
 /**
@@ -8,7 +7,7 @@ import { SITE_ORIGIN } from "./content";
  * 나머지 페이지는 기존대로 noindex.
  * 수치·일정은 FACT 원장(사업주체 공개자료 2026.09.17)·입주자모집공고(2026.10.22, 주택관리번호 2026000496)와 라이브 화면 값만 사용.
  */
-import { aptMode } from "@/lib/sales-state";
+import { SITE_SEO, FAQ } from "@/ark1225/site";
 
 export const SEO_ORIGIN = SITE_ORIGIN;
 
@@ -21,20 +20,7 @@ export type SeoPage = {
 };
 
 export const SEO_PAGES: Record<string, SeoPage> = {
-  "/": {
-    // ARK-1222-WEBFIX 7절: 메인 제목·설명은 판매 상태(날짜·스위치)에 따라. 12.27부터 「12.26」 구절이 빠진다.
-    get title() {
-      const apt = aptMode();
-      return apt === "fcfs" ? "청라 아크원 푸르지오 | 103㎡B 계약 · 12.26 선착순 · 오피스텔 · 상가 계약 진행" : "청라 아크원 푸르지오 | 아파트 · 오피스텔 · 상가 계약 진행";
-    },
-    get description() {
-      const apt = aptMode();
-      const now = apt === "fcfs" ? "아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포 계약 진행, 84㎡·103㎡A 12.26(토) 선착순 계약 예정." : apt === "all" ? "아파트 · 오피스텔 987실 · 상업시설 96개 점포 계약 진행." : "아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포 계약 진행, 84㎡·103㎡A 계약 상담.";
-      return "청라 아크원 푸르지오 판매 현황. " + now + " 모델하우스는 사전 예약제 · 분양문의 1666-6799.";
-    },
-    crumb: "청라 아크원 푸르지오",
-    answer: LANDING_ANSWER,
-  },
+  ...SITE_SEO,
   "/location": {
     title: "입지환경 · 청라 아크원 푸르지오 교통·생활권",
     description:
@@ -54,7 +40,8 @@ export const SEO_PAGES: Record<string, SeoPage> = {
 };
 
 export const SEO_FAQS: Record<string, { q: string; a: string }[]> = {
-  "/": LANDING_FAQS,
+  "/": FAQ.map(([q, a]) => ({ q, a })),
+  "/officetel": FAQ.map(([q, a]) => ({ q, a })),
   "/location": [
     { q: "현재 개통된 교통시설은 무엇입니까?", a: "현재 개통된 교통시설은 2026-01-05에 개통한 청라하늘대교(구 제3연륙교)입니다." },
     { q: "예정·계획 시설은 확정 일정입니까?", a: "서울 7호선 청라연장선 — 건설 중 · 개통시기 미정, 아래에 ‘예정’·‘계획’으로 표시된 시설은 확정된 일정이 아니므로 관계기관 발표로 다시 확인해야 합니다." },
@@ -67,7 +54,7 @@ export const SEO_FAQS: Record<string, { q: string; a: string }[]> = {
     { q: "하나금융그룹 청라 헤드쿼터는 열렸습니까?", a: "하나금융그룹 청라 헤드쿼터는 2026년 5월 준공했고, 2026년 10월 2일 문을 열었습니다." },
   ],
   "/contact": [
-    { q: "견본주택은 언제 오픈합니까?", a: "견본주택은 별도 공지 시까지 운영합니다. 견본주택에는 84A·103A 유니트가 설치되어 있습니다. 위치는 페이지의 모델하우스 약도를 참고해 주시고, 방문 전 온라인(방문예약 페이지) 또는 전화(1666-6799)로 예약해 주세요." },
+    { q: "견본주택은 언제 오픈합니까?", a: "견본주택은 별도 공지 시까지 운영합니다. 견본주택에는 84A·103A 유니트가 설치되어 있습니다. 위치는 페이지의 모델하우스 약도를 참고해 주시고, 방문 전 전화(1666-6799)로 예약해 주세요." },
     { q: "세부 일정은 어디로 문의합니까?", a: "세부 일정은 대표번호 1666-6799로 문의해 주세요." },
     { q: "청라 아크원 푸르지오 견본주택 위치는 어디입니까?", a: "위치는 페이지의 모델하우스 약도를 참고해 주시고, 방문 전 대표번호로 예약해 주세요." },
   ],

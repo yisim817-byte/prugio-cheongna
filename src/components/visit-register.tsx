@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { Footer } from "@/components/chrome";
-import { Arrow, Header, MobileBar, SiteMap } from "@/components/landing-redesign";
+import { Arrow } from "@/components/landing-redesign";
+import { Header, MobileBar } from "@/ark1225/frame";
 import { FunnelBeacon } from "@/components/layout";
 import { PROJECT_PHONE_DISPLAY as PHONE, PROJECT_PHONE_TEL as TEL } from "@/data/content";
 import { VISIT_REG, VISIT_REG_CONSENT_VERSION, visitRegConfirm, visitRegConsent, visitRegSaveError } from "@/data/visit-register";
@@ -162,7 +163,7 @@ export function VisitRegisterPage() {
   return (
     <div className="rd rd-register-page rd-visit-page">
       <FunnelBeacon />
-      <Header register={toRegister} />
+      <Header />
       <main className="rd-container rd-section">
         <div className="rd-contact-grid">
           <div>
@@ -179,9 +180,8 @@ export function VisitRegisterPage() {
           </div>
         </div>
       </main>
-      <SiteMap />
       <Footer />
-      <MobileBar register={toRegister} />
+      <MobileBar />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { validBirth } from "@/lib/lead-input";
 import { Footer } from "@/components/chrome";
+import { Header as AxHeader, MobileBar as AxMobileBar } from "@/ark1225/frame";
 import { FunnelBeacon } from "@/components/layout";
 import { PROJECT_PHONE_DISPLAY as PHONE, PROJECT_PHONE_TEL as TEL } from "@/data/content";
 import { LANDING_ANSWER, LANDING_FAQS } from "@/data/landing";
@@ -170,5 +171,5 @@ export function LandingPage() {
 export function RegisterPage() {
   const [product, setProduct] = useState<Product | null>(null);
   useEffect(() => { const p = new URLSearchParams(window.location.search).get("product"); if (p === "apt" || p === "officetel" || p === "commercial") setProduct(p); }, []);
-  return <div className="rd rd-register-page"><FunnelBeacon /><Header register={() => document.getElementById("preregistration-form")?.scrollIntoView({ behavior: "smooth" })} /><main className="rd-container rd-section"><div className="rd-contact-grid"><div><p className="rd-kicker">CHEONGNA ARK-ONE PRUGIO</p><h1>사전고객등록</h1><p className="rd-lead">청라 아크원 푸르지오,<br />궁금한 일상에 한 걸음 더 가까이.</p><a className="rd-contact-phone" href={TEL}>{PHONE}</a><p>오피스텔 · 상가 지금 계약 가능</p><a className="rd-text-link" href="/">단지 안내로 돌아가기<Arrow /></a></div><div id="preregistration-form" className="rd-form-panel"><PreRegistrationForm key={product ?? "all"} product={product} /></div></div></main><SiteMap /><Footer /><MobileBar register={() => document.getElementById("preregistration-form")?.scrollIntoView({ behavior: "smooth" })} /></div>;
+  return <div className="rd rd-register-page"><FunnelBeacon /><AxHeader /><main className="rd-container rd-section"><div className="rd-contact-grid"><div><p className="rd-kicker">CHEONGNA ARK-ONE PRUGIO</p><h1>사전고객등록</h1><p className="rd-lead">청라 아크원 푸르지오,<br />궁금한 일상에 한 걸음 더 가까이.</p><a className="rd-contact-phone" href={TEL}>{PHONE}</a><p>오피스텔 · 상가 지금 계약 가능</p><a className="rd-text-link" href="/">단지 안내로 돌아가기<Arrow /></a></div><div id="preregistration-form" className="rd-form-panel"><PreRegistrationForm key={product ?? "all"} product={product} /></div></div></main><Footer /><AxMobileBar /></div>;
 }

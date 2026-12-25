@@ -10,7 +10,7 @@ body{background:#F9F4EE}
 .ax-hd__s{border-radius:16px;overflow:hidden}
 .ax-bar{background:none;gap:8px;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
 .ax-bar a{min-height:54px;border-radius:999px;background:#32555B;color:#fff;font-size:17px;pointer-events:auto;box-shadow:0 4px 18px rgba(28,48,52,.28)}
-.ax-bar a+a{background:#CFE7DA;color:#1C3034}
+.ax-bar a:first-child{color:#fff}.ax-bar a+a{background:#CFE7DA;color:#1C3034}
 .nx h1,.nx h2,.nx h3{font-weight:800;letter-spacing:-.035em;line-height:1.28}
 .nx-btn{border-radius:999px}
 .nx-sheet{border-radius:22px}

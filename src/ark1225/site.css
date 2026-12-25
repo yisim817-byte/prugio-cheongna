@@ -1,6 +1,6 @@
 /* S3 유닛투어: 모래색 바탕, 둥근 사진 카드, 문답 카드 */
 :root{--r:22px;--fg:#1C3034;--key:#32555B;--sub:#56676A;--line:#E3DACF;--on:#32555B;--on-fg:#fff;--sheet:#fff;--sheet-line:#E3DACF;
- --al-bg:#CFE7DA;--al-fg:#1C3034;--hd-bg:#F9F4EE;--hd-fg:#1C3034;--hd-line:#E3DACF;--bar-cols:1fr;--mj:Hahmlet,serif;
+ --al-bg:#CFE7DA;--al-fg:#1C3034;--hd-bg:#F9F4EE;--hd-fg:#1C3034;--hd-line:#E3DACF;--bar-cols:3fr 2fr;--mj:Hahmlet,serif;
  --p-floor:#FFFDFA;--p-out:#EDE4D9;--p-shaft:#D9CEC0;--p-wall:#32555B;--p-fix:#F6EFE6;--p-thin:#8AA0A2;--p-ent:#C3395A;--p-text:#1C3034;
  --color-paper:#F9F4EE;--color-paper-2:#fff;--color-mist:#F1E9DF;--color-ink:#1C3034;--color-ink-2:#32555B;--color-muted:#56676A;--color-line:#E3DACF;--color-line-strong:#B9C2BF;--color-forest:#32555B;--color-forest-deep:#1C3034;--color-sand:#F1E9DF;--color-bronze:#32555B;--font-serif:var(--font-sans)}
 body{background:#F9F4EE}
@@ -8,8 +8,9 @@ body{background:#F9F4EE}
 .ax-hd__m{border-radius:999px;padding:0 14px;background:#fff}
 .ax-hd__t{padding:0 22px;height:46px;line-height:46px;border-radius:999px;background:#32555B;color:#fff!important;font-size:20px}
 .ax-hd__s{border-radius:16px;overflow:hidden}
-.ax-bar{background:none;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.ax-bar{background:none;gap:8px;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
 .ax-bar a{min-height:54px;border-radius:999px;background:#32555B;color:#fff;font-size:17px;pointer-events:auto;box-shadow:0 4px 18px rgba(28,48,52,.28)}
+.ax-bar a+a{background:#CFE7DA;color:#1C3034}
 .nx h1,.nx h2,.nx h3{font-weight:800;letter-spacing:-.035em;line-height:1.28}
 .nx-btn{border-radius:999px}
 .nx-sheet{border-radius:22px}

@@ -69,7 +69,7 @@ export const Route = createRootRoute({
           <Outlet />
         </AuthProvider>
         <Scripts />
-        <script src="/ark-popup-wo30.js" data-phone="1666-6799" defer />
+        <script src="/ark-popup-wo30.js" data-phone="1666-6799" data-visit="on" data-register="on" defer />
       </body>
     </html>
   ),

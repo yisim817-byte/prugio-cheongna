@@ -36,8 +36,8 @@ export function Home() {
         <section className="nx-w t-sec"><h2>타입별 공급금액</h2><div className="t-mini">{TYPES.map((t) => <a key={t.type} href={`/officetel#${id(t.type)}`}><b>{t.type}</b><span>{range(t)}</span></a>)}</div><p className="nx-note">{BASIS}</p><p style={{ marginTop: 10, fontWeight: 700 }}>지금 계약 가능 · 계약 가능한 호실은 상담 때 안내</p></section>
         <section className="nx-w t-sec"><h2>많이 묻는 것</h2><Qa /></section>
         <section className="nx-w t-sec"><h2>납부 조건</h2><div className="t-box"><PaymentTable /></div></section>
-        <section className="nx-w t-sec t-end"><h2>전화하고 오시는 길</h2><div className="t-two"><figure className="t-map"><img src="/resources/img/sub/contact_map_img_1.v4.jpg" alt="견본주택 약도" loading="lazy" /></figure>
-          <div className="t-pill"><a href="/view">높이별 주변 전경</a><a href="/commercial">상가 점포 배치 · 분양가</a><a href="/103b">아파트 103㎡B 계약 안내</a><TelCard text="전화로 방문예약" /></div></div></section>
+        <section className="nx-w t-sec t-end"><h2>예약하고 오시는 길</h2><div className="t-two"><figure className="t-map"><img src="/resources/img/sub/contact_map_img_1.v4.jpg" alt="견본주택 약도" loading="lazy" /></figure>
+          <div className="t-pill"><a href="/visit">온라인 방문예약</a><a href="/register">사전고객등록</a><a href="/view">높이별 주변 전경</a><a href="/commercial">상가 점포 배치 · 분양가</a><a href="/103b">아파트 103㎡B 계약 안내</a><TelCard text="전화로 방문예약" /></div></div></section>
       </div>
     </Shell>
   );

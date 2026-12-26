@@ -88,6 +88,22 @@
       '<a class="g-go" href="' + o[8] + '">' + (o[8] === "/visit" || o[7] === "전화 방문예약" ? CAL_ICON : "") + o[7] + '</a></div></div></div>'
     );
   }
+  // ARK-1226-MAGIC: 어린이 마술학교. 지난 회차는 다음 날 0시(한국시간)부터 빠지고, 2027-01-17부터 카드를 띄우지 않는다.
+  function magicCard() {
+    var all = [["2027-01-06", "6", "수"], ["2027-01-09", "9", "토"], ["2027-01-13", "13", "수"], ["2027-01-16", "16", "토"]];
+    var left = all.filter(function (d) { return D <= d[0]; });
+    if (!STAFF || !left.length) return;
+    var days = "1." + left.map(function (d) { return d[1]; }).join(" · ");
+    var week = left.map(function (d) { return d[2]; }).join(" · ") + (left.length === all.length ? " 총 " : " 남은 ") + left.length + "회";
+    var STAR = '<path fill="#FFD166" d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" transform="translate(';
+    var tile = '<svg class="g-art g-art--p" viewBox="0 0 200 128" role="img" aria-label="' + days + ", " + week + '">' +
+      '<rect x="0" y="4" width="200" height="108" rx="10" fill="#3B2F7A"/>' + STAR + '9 12) scale(1.3)"/>' + STAR + '181 13)"/>' +
+      '<text class="g-days" x="100" y="60" text-anchor="middle" fill="#FFD166" font-size="28" font-weight="800" letter-spacing="-.4" style="white-space:nowrap">' + days + '</text>' +
+      '<text x="100" y="86" text-anchor="middle" fill="#fff" class="g-sm" font-size="13" font-weight="700" opacity=".92">' + week + '</text></svg>';
+    card(["magic", "어린이 마술학교", tile, "6~10세 어린이", "회당 40명", "사전예약 필수",
+      ["전화 예약 " + TEL, "일정은 운영사정에 따라 바뀔 수 있습니다"], "&#9742;&#65038; 전화로 사전예약", TELURL]);
+  }
+  magicCard();
   if (STAFF) {
     card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문예약 후 모델하우스 방문",
       ["방문 전 " + TEL + "로 방문예약", "방문하시면 쿠폰을 안내해 드립니다"], V_LB, V_GO]);
@@ -120,7 +136,7 @@
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261222p3";
+    link.href = "/ark-popup-wo30.css?v=20261226m";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
@@ -155,6 +171,7 @@
     root = document.createElement("div");
     root.id = "akp-wo30";
     root.className = "akp";
+    root.setAttribute("data-n", String(cards.length));
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-label", "청라 아크원 푸르지오 안내");

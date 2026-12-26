@@ -66,3 +66,11 @@ html.akp-open{overflow:hidden}
   .akp-x{top:0;right:auto;left:100%;width:32px}
   .akp-x span{top:0;bottom:auto;left:5px;right:auto}
 }
+/* ARK-1226-MAGIC: PC에서 6장이 되는 기간은 카드 크기를 그대로 두고 5장씩 보이며 화살표로 넘긴다 */
+@media (min-width:1180px){
+  .akp[data-n="6"] .akp-stage{width:calc(var(--cw) * 5 + var(--gap) * 4)}
+  .akp[data-n="6"] .akp-list{margin:-16px 0;padding:16px 0;overflow-x:auto}
+  .akp[data-n="6"] .akp-dots{display:flex}
+  .akp[data-n="6"] .akp-dots [data-dot]{display:none}
+  .akp[data-n="6"] .akp-nav{display:block}
+}

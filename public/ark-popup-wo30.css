@@ -66,11 +66,20 @@ html.akp-open{overflow:hidden}
   .akp-x{top:0;right:auto;left:100%;width:32px}
   .akp-x span{top:0;bottom:auto;left:5px;right:auto}
 }
-/* ARK-1226-MAGIC: PC에서 6장이 되는 기간은 카드 크기를 그대로 두고 5장씩 보이며 화살표로 넘긴다 */
-@media (min-width:1180px){
-  .akp[data-n="6"] .akp-stage{width:calc(var(--cw) * 5 + var(--gap) * 4)}
-  .akp[data-n="6"] .akp-list{margin:-16px 0;padding:16px 0;overflow-x:auto}
-  .akp[data-n="6"] .akp-dots{display:flex}
-  .akp[data-n="6"] .akp-dots [data-dot]{display:none}
-  .akp[data-n="6"] .akp-nav{display:block}
-}
+/* ARK-1225-STAFF3: 카드 디자인 그대로 크기만 줄여 4장을 한 화면에 나열한다(가로 넘김 없음). */
+.akp{--cw:min(45vw,calc((100dvh - 96px) / 2 / 1.92),260px);padding:52px 0 16px}
+.akp-list{display:grid;grid-template-columns:repeat(2,var(--cw));justify-content:center;margin:0;padding:0;overflow:visible}
+.akp-dots{display:none}
+.akp-x{left:auto;right:calc(50% - var(--cw) - var(--gap) / 2)}
+@media (max-width:1179.98px){.g-title{font-size:7.4cqw}.g-txt{letter-spacing:-.05em;padding:0 1cqw 5cqw}}
+@media (min-width:1180px){.akp{--cw:224px;padding:calc(44px + 8px) 0}.akp-list{grid-template-columns:repeat(4,var(--cw))}.akp-x{right:0}}
+@media (min-width:1424px){.akp{--cw:264px}}
+@media (max-width:1179.98px){.g-btns{grid-template-columns:1fr;height:auto}.g-btns>*{min-height:44px}.g-go{order:-1;font-size:13px}.g-today{font-size:12px}.g-cut{white-space:normal;letter-spacing:-.04em;padding:0 1cqw}.g-cut:empty{display:none}}
+/* ARK-1225-S1OFFICIAL: 좁은 화면에서 상단 띠가 팝업 닫기 단추를 가리지 않게 */
+@media (max-width:1179.98px){html.akp-open #plan-open-bar{visibility:hidden}}
+/* ARK-1226-MAGIC: 마술학교 카드가 빠져 3장이 되면 휴대폰은 셋째 장을 가운데, PC는 3열로 */
+@media (max-width:1179.98px){.akp[data-n="3"] .akp-list>li:last-child{grid-column:1/-1;justify-self:center}}
+@media (min-width:1180px){.akp[data-n="3"] .akp-list{grid-template-columns:repeat(3,var(--cw))}}
+/* ARK-1226-FIRSTCOME: 행사가 모두 끝나 2장이면 PC도 2열. 선착순 시작 전(긴 문구)에는 타일 글자를 줄인다 */
+@media (min-width:1180px){.akp[data-n="2"] .akp-list{grid-template-columns:repeat(2,var(--cw))}}
+.g-art .g-fc{font-size:26px}html[data-fc-stage="before"] .g-art .g-fc{font-size:17px}

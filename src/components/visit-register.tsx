@@ -6,6 +6,8 @@ import { PROJECT_PHONE_DISPLAY as PHONE, PROJECT_PHONE_TEL as TEL } from "@/data
 import { VISIT_REG, VISIT_REG_CONSENT_VERSION, visitRegConfirm, visitRegConsent, visitRegSaveError } from "@/data/visit-register";
 import { trackFunnel } from "@/lib/funnel-client";
 import { loadVisitConfig, VISIT_SLOT_LABEL, type VisitOption } from "@/lib/visit-config";
+import { Fc, ReserveNotice } from "@/ark1226/ui";
+import { PRODUCTS } from "@/ark1226/state";
 import "./visit-register.css";
 
 // 작업지시서 22 (2026-11-21): 방문고객등록 상세페이지(/visit). 새 홈과 같은 디자인.
@@ -164,12 +166,13 @@ export function VisitRegisterPage() {
       <FunnelBeacon />
       <Header register={toRegister} />
       <main className="rd-container rd-section">
+        <ReserveNotice />
         <div className="rd-contact-grid">
           <div>
             <p className="rd-kicker">CHEONGNA ARK-ONE PRUGIO</p>
             <h1>{VISIT_REG.title}</h1>
             <p className="rd-lead">{VISIT_REG.lead[0]}<br />{VISIT_REG.lead[1]}</p>
-            <p className="rd-visit-rule">{VISIT_REG.rule}</p>
+            <p className="rd-visit-rule">{PRODUCTS} <Fc /></p>
             <a className="rd-contact-phone" href={TEL}>{PHONE}</a>
             <dl className="rd-contact-address"><dt>{VISIT_REG.placeLabel}</dt><dd>{VISIT_REG.place}</dd></dl>
             <a className="rd-text-link" href="/">{VISIT_REG.back}<Arrow /></a>

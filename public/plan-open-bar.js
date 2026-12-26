@@ -37,7 +37,7 @@
     // B12: 쿠폰 문구는 기간 없이 상시
     rows.push({
       cls: "pob-lg pob-lg--split",
-      html: '<span class="pob-lg__txt"><span class="pc">방문예약 후 모델하우스 방문 시 </span><b>스타벅스 커피 쿠폰 증정</b></span>' +
+      html: '<span class="pob-lg__txt"><span class="pc">방문예약 후 모델하우스 방문 시 </span><span class="mo">방문예약 후 방문 시 </span><b>스타벅스 커피 쿠폰 증정</b></span>' +
         '<span class="pob-lg__btns"><a class="pob-btn pob-btn--tel" href="' + TEL + '">전화 ' + PHONE + ' ›</a>' +
         (REG ? '<a class="pob-btn pob-btn--visit" href="/register">관심고객등록 ›</a>' : "") +
         (VISIT ? '<a class="pob-btn pob-btn--visit" href="/visit">방문예약 ›</a>' : "") + "</span>"

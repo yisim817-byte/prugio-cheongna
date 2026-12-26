@@ -38,4 +38,5 @@
 /* ARK-1226-FIRSTCOME: 첫 화면 버튼 2개(방문예약 · 관심고객등록)와 전화 */
 .rd-hero-tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-left:10px;font-size:18px;letter-spacing:.04em;white-space:nowrap}
 .rd-hero-tel svg{flex:none}
+.rd-text-gap{margin-right:24px}
 @media(max-width:760px){.rd-hero-actions{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}.rd-hero-actions .rd-btn,.rd-hero-actions .rd-btn-outline{display:inline-flex;min-width:0;width:auto;padding:12px 14px;gap:8px}.rd-hero-tel{margin-left:0}}
